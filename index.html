@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aion-2-steam-input-recovery-tool - Fix Your Controller Fast</title>
+<meta name="description" content="Windows utility for AION 2 controller troubleshooting. Recover Steam Input, organize layout profiles, apply deadzone and sensitivity presets, and back up controller configurations.">
+<meta name="keywords" content="aion 2, controller, deadzone, gamepad, input-recovery, profiles, sensitivity, steam-input, utility, windows">
+<meta name="author" content="therohitbansal">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/therohitbansal/aion-2-steam-input-recovery-tool">
+<meta property="og:type" content="website">
+<meta property="og:title" content="aion-2-steam-input-recovery-tool - Fix Your Controller Fast">
+<meta property="og:description" content="Windows utility for AION 2 controller troubleshooting, Steam Input recovery, layout profiles, deadzone and sensitivity presets, and configuration backups.">
+<meta property="og:url" content="https://github.com/therohitbansal/aion-2-steam-input-recovery-tool">
+<meta property="og:site_name" content="aion-2-steam-input-recovery-tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="aion-2-steam-input-recovery-tool - Fix Your Controller Fast">
+<meta name="twitter:description" content="Recover Steam Input, organize controller profiles, and tune deadzone and sensitivity for AION 2 on Windows.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: clamp(12px, 4vw, 40px) clamp(10px, 3vw, 24px);
+    background: #f4f7fb;
+    background-image: radial-gradient(circle at 15% 0%, #e6eefc 0%, #f4f7fb 45%, #f7f9fc 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #3b4657;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 34px rgba(24, 39, 75, 0.09), 0 2px 6px rgba(24, 39, 75, 0.05);
+    padding: clamp(22px, 5vw, 52px);
+  }
+  h1 {
+    font-size: clamp(24px, 4.2vw, 34px);
+    line-height: 1.3;
+    color: #16203a;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.4px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(19px, 2.6vw, 23px);
+    color: #16203a;
+    margin: clamp(30px, 5vw, 44px) 0 14px 0;
+    padding-left: 14px;
+    border-left: 5px solid #4f7cf7;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 17px;
+    color: #1f2b45;
+    margin: 22px 0 8px 0;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  strong { color: #1f2b45; }
+  a { color: #2f62e0; text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: #17399c; }
+  .lead {
+    font-size: clamp(16px, 2.2vw, 18px);
+    color: #4a566b;
+    margin-bottom: 26px;
+  }
+  .badge-wrap { text-align: center; margin: 6px 0 30px 0; }
+  .badge {
+    display: inline-block;
+    padding: 17px 34px;
+    border-radius: 12px;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: clamp(15px, 2.2vw, 17px);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    background-image: linear-gradient(135deg, #ff7a59 0%, #ff4d6d 45%, #7b5cf0 100%);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.32);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(255, 77, 109, 0.42);
+    color: #ffffff !important;
+  }
+  .button {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 11px;
+    background-image: linear-gradient(135deg, #3f7dfb 0%, #6b4ef5 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(63, 125, 251, 0.32);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(63, 125, 251, 0.42);
+    color: #ffffff !important;
+  }
+  .callout {
+    background: #f2f6ff;
+    border: 1px solid #d9e4ff;
+    border-radius: 13px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    box-shadow: 0 2px 8px rgba(24, 39, 75, 0.05);
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .note {
+    background: #fffaf1;
+    border: 1px solid #f7e3bd;
+    border-radius: 13px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    box-shadow: 0 2px 8px rgba(24, 39, 75, 0.05);
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .step {
+    background: #fafbfe;
+    border: 1px solid #e6ebf5;
+    border-radius: 13px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    box-shadow: 0 2px 8px rgba(24, 39, 75, 0.04);
+  }
+  .step p:last-child { margin-bottom: 0; }
+  .center { text-align: center; }
+  footer {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid #e6ebf5;
+    font-size: 14px;
+    color: #7a869c;
+  }
+  code {
+    background: #eef2f9;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 14px;
+    color: #2b3a55;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <h1>🎮 aion-2-steam-input-recovery-tool - Fix Your Controller Fast</h1>
+
+  <p class="lead">A friendly Windows utility for players who want their AION 2 controller setup to feel right again. It brings Steam Input recovery workflows, layout profile organization, deadzone and sensitivity presets, and controller configuration backups together in one simple place.</p>
+
+  <div class="badge-wrap">
+    <a class="badge" href="https://github.com/therohitbansal/aion-2-steam-input-recovery-tool" target="_blank" rel="noopener">Download the AION 2 Steam Input Recovery Tool</a>
+  </div>
+
+  <h2>🧭 What This Tool Is For</h2>
+  <p>Controllers and Steam Input do not always agree with each other. A gamepad can register perfectly in one launcher and then behave strangely in another. Buttons may feel delayed, the right stick may drift, or your carefully tuned layout may vanish after a Steam update. When that happens, most players are left poking around settings menus without a clear idea of what changed.</p>
+  <p>This utility was built for exactly that situation. It focuses on AION 2 controller troubleshooting on Windows and gives you a single, organized place to recover a broken input setup instead of rebuilding it from scratch. Everything is presented in plain language, so you do not need to understand drivers, configuration files, or command lines to use it.</p>
+  <p>The tool does not replace Steam Input. It works alongside it, helping you restore the connection between your controller, your Steam layout, and your game so that your inputs are read the way you expect them to be.</p>
+
+  <h2>✨ Main Features</h2>
+  <ul>
+    <li><strong>Steam Input recovery workflow</strong> — step through a guided sequence that checks your controller, your Steam layout, and your game profile in the right order.</li>
+    <li><strong>Layout profile organization</strong> — keep separate profiles for different controllers, games, and play styles so you always know which one is active.</li>
+    <li><strong>Deadzone presets</strong> — calm stick drift and unwanted movement with ready-made deadzone values instead of guessing at numbers.</li>
+    <li><strong>Sensitivity presets</strong> — quickly switch between slower, more precise aiming curves and faster, more responsive camera movement.</li>
+    <li><strong>Controller configuration backup</strong> — save a working setup before you change anything, then restore it in seconds if the new settings do not suit you.</li>
+    <li><strong>Simple Windows interface</strong> — clean screens, clear labels, and no technical knowledge required.</li>
+  </ul>
+
+  <h2>🚀 Download and Setup</h2>
+  <p>Getting started takes only a moment. Visit this link to download the application:</p>
+  <p class="center"><a class="button" href="https://github.com/therohitbansal/aion-2-steam-input-recovery-tool" target="_blank" rel="noopener">https://github.com/therohitbansal/aion-2-steam-input-recovery-tool</a></p>
+  <p>Open the page, use the download option provided there, and save the tool to a folder you can easily find again, such as your Downloads folder or a dedicated folder on your desktop. Once it is on your computer, you can launch it like any other Windows program.</p>
+
+  <div class="callout">
+    <p><strong>Windows tip:</strong> If Windows shows a security prompt the first time you open a newly downloaded program, choose the option to keep the file and continue. This is a normal message for files that arrive from the internet.</p>
+  </div>
+
+  <h2>🖱️ First Time Use, Step by Step</h2>
+
+  <div class="step">
+    <p><strong>Step 1 — Connect your controller.</strong> Plug your gamepad in with a USB cable, or pair it over Bluetooth and wait until Windows shows it as connected.</p>
+  </div>
+
+  <div class="step">
+    <p><strong>Step 2 — Close the game.</strong> Open the tool while AION 2 is not running. This makes it easier to compare your settings with what the controller is actually sending.</p>
+  </div>
+
+  <div class="step">
+    <p><strong>Step 3 — Start the recovery check.</strong> Use the recovery option in the tool. It walks through your controller connection, your Steam Input status, and your saved layout one at a time.</p>
+  </div>
+
+  <div class="step">
+    <p><strong>Step 4 — Save a backup.</strong> Before changing any deadzone or sensitivity value, create a controller configuration backup. This gives you a known-good setup to return to at any time.</p>
+  </div>
+
+  <div class="step">
+    <p><strong>Step 5 — Apply your preset.</strong> Choose a deadzone preset and a sensitivity preset, apply them, then open the game and test how the sticks and buttons feel.</p>
+  </div>
+
+  <h2>🎮 Steam Input Recovery Workflow</h2>
+  <p>Steam Input sits between your controller and the game. When it is misconfigured, the symptoms look like hardware faults even though the hardware is fine. The recovery workflow in this tool is arranged to rule out the most common causes in a sensible order:</p>
+  <ol>
+    <li>Confirm the controller is visible to Windows and to Steam.</li>
+    <li>Check whether the correct layout profile is actually selected for AION 2.</li>
+    <li>Look for a layout that has been partially overwritten or reset by a Steam update.</li>
+    <li>Reapply a clean layout and verify that inputs register correctly.</li>
+    <li>Store the working result as a reusable profile.</li>
+  </ol>
+  <p>Working through these points one at a time prevents the classic mistake of changing five settings at once and then not knowing which change caused the improvement — or the problem.</p>
+
+  <h2>🎯 Deadzone and Sensitivity Presets</h2>
+  <p>A deadzone is the small area around the center of a stick where movement is ignored. Set it too small and a worn stick will drift on its own. Set it too large and fine aiming becomes sluggish. Sensitivity controls how far the camera travels for a given amount of stick movement.</p>
+  <p>The presets included here give you a reasonable starting point for each situation:</p>
+  <ul>
+    <li><strong>Precise</strong> — a smaller deadzone with a gentler curve, useful for aiming and slow camera work.</li>
+    <li><strong>Balanced</strong> — a middle setting that suits most players and most controllers.</li>
+    <li><strong>Responsive</strong> — a larger deadzone with a faster curve, helpful for older sticks or faster action.</li>
+  </ul>
+  <p>Try one preset at a time, play for a few minutes, and only then decide whether to adjust. Small changes are much easier to judge than large ones.</p>
+
+  <h2>🗂️ Layout Profile Organization</h2>
+  <p>Most controller confusion comes from having too many layouts and no clear idea which one is in use. This tool helps you name, group, and label your profiles so they stay understandable. You can keep a separate profile for each controller you own, for different play styles, or for different difficulty settings, and mark one as your everyday default.</p>
+  <p>Naming profiles with plain descriptions such as "Main pad – balanced" or "Second pad – precise" saves time later, especially after a long break from the game.</p>
+
+  <h2>💾 Controller Configuration Backups</h2>
+  <p>A backup is the simplest safety net available. Before you experiment, create one. If a new preset makes things worse, restore the previous version and you are immediately back to a setup that worked. Backups are also useful when you update Steam, change controllers, or move to a new Windows installation.</p>
+  <p>Keep your backups in a folder that is included in your normal file backups, so a disk problem does not cost you a working configuration.</p>
+
+  <h2>🩺 Troubleshooting</h2>
+  <h3>My controller is not detected</h3>
+  <p>Reconnect the cable or re-pair the Bluetooth connection, then check that Windows lists the device as connected. Try a different USB port if the controller still does not appear.</p>
+  <h3>Inputs feel delayed or doubled</h3>
+  <p>Close other programs that may also be reading the controller, then run the recovery check again. Two tools applying settings at the same time is a common cause of doubled inputs.</p>
+  <h3>My layout changed after a Steam update</h3>
+  <p>Restore your saved profile from the backup section, then reapply your deadzone and sensitivity presets.</p>
+  <h3>The stick drifts even with a preset applied</h3>
+  <p>Move to the next larger deadzone preset. If drift continues at the largest setting, the stick itself may be worn, and a hardware check is worth doing.</p>
+
+  <h2>💻 System Requirements</h2>
+  <ul>
+    <li>Windows 10 or Windows 11, 64-bit.</li>
+    <li>A wired or Bluetooth controller supported by Windows.</li>
+    <li>Steam installed, with Steam Input available for your controller.</li>
+    <li>Roughly 100 MB of free disk space for the tool and its saved profiles.</li>
+    <li>No special hardware, account, or subscription is required.</li>
+  </ul>
+
+  <h2>❓ Frequently Asked Questions</h2>
+  <h3>Do I need to be technical to use this?</h3>
+  <p>No. Every screen uses plain labels and short descriptions. If you can change a setting in a game menu, you can use this tool.</p>
+  <h3>Will this change my game files?</h3>
+  <p>No. It focuses on controller input, Steam Input layouts, and your own saved profiles.</p>
+  <h3>Can I undo a change?</h3>
+  <p>Yes. Restore the backup you created before making the change.</p>
+  <h3>Does it work with more than one controller?</h3>
+  <p>Yes. Profiles can be organized separately for each controller you use.</p>
+
+  <h2>📥 Get the Tool</h2>
+  <p>Visit this link to download the application and get your controller back to a setup that feels comfortable:</p>
+  <p class="center"><a class="button" href="https://github.com/therohitbansal/aion-2-steam-input-recovery-tool" target="_blank" rel="noopener">Download from GitHub</a></p>
+
+  <div class="note">
+    <p><strong>Before you start:</strong> connect your controller, close AION 2 and Steam, create a backup, and change one setting at a time. That habit alone prevents most input problems from turning into a long evening of guesswork.</p>
+  </div>
+
+  <footer>
+    <p>aion-2-steam-input-recovery-tool — a Windows utility for AION 2 controller troubleshooting, Steam Input recovery, layout profile organization, deadzone and sensitivity presets, and controller configuration backup.</p>
+  </footer>
+
+</main>
+</body>
+</html>
